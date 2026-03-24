@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Kaney ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: white;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 120px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+button {
+  padding: 14px 24px;
+  font-size: 18px;
+  margin: 12px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  background: #ff4d88;
+  color: white;
+}
+
+button:hover {
+  background: #ff1a66;
+}
+
+.heart {
+  position: absolute;
+  color: pink;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="container">
+
+<h1 id="text"></h1>
+
+<button id="btn" onclick="startStory()">
+Click here Kaney 💌
+</button>
+
+</div>
+
+<script>
+
+const messages = [
+"We may be far away from each other...",
+"But somehow...",
+"You became my favorite notification 💬",
+"The person I want to talk to every day",
+"The one who makes my day better",
+"Even when I'm tired...",
+"Even when life is stressful...",
+"Talking to you makes everything feel lighter",
+"And yes...",
+"I smile like an idiot when I see your message 😭",
+"So Kaney...",
+"I have something important to ask you"
+];
+
+let index = 0;
+
+function typeWriter(text, i = 0) {
+  if (i < text.length) {
+    document.getElementById("text").innerHTML += text.charAt(i);
+    setTimeout(() => typeWriter(text, i + 1), 40);
+  }
+}
+
+function startStory() {
+  document.getElementById("btn").style.display = "none";
+  showNext();
+}
+
+function showNext() {
+
+  if (index < messages.length) {
+
+    document.getElementById("text").innerHTML = "";
+
+    typeWriter(messages[index]);
+
+    index++;
+
+    setTimeout(showNext, 2500);
+
+  } else {
+
+    showQuestion();
+
+  }
+
+}
+
+function showQuestion() {
+
+  document.getElementById("text").innerHTML = `
+  <h1>Will you be my girlfriend? 💖</h1>
+  `;
+
+  const yesBtn = document.createElement("button");
+  yesBtn.innerText = "YES ❤️";
+  yesBtn.onclick = celebrate;
+
+  const noBtn = document.createElement("button");
+  noBtn.innerText = "NO 🙄";
+  noBtn.onmouseover = moveButton;
+
+  document.body.appendChild(yesBtn);
+  document.body.appendChild(noBtn);
+
+}
+
+function celebrate() {
+
+  document.body.innerHTML = `
+  <h1>YOU JUST MADE WYN THE HAPPIEST PERSON EVER 😭💖</h1>
+  <h2>I promise to take care of you, even from far away 🌙</h2>
+  `;
+
+  setInterval(() => {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML = "💗";
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+
+  }, 200);
+
+}
+
+function moveButton(btn) {
+
+  btn.style.position = "absolute";
+
+  btn.style.top = Math.random() * window.innerHeight + "px";
+
+  btn.style.left = Math.random() * window.innerWidth + "px";
+
+}
+
+</script>
+
+</body>
+
+</html>
